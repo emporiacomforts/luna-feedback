@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Feedback - Luna365</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #08080a;
+            --card-bg: rgba(14, 14, 18, 0.92);
+            --primary-gold: #e5be53;
+            --dark-gold: #c59b27;
+            --text-dark: #ffffff;
+            --text-muted: #a0a0a0;
+            --border-color: #262013;
+            --border-gold: rgba(229, 190, 83, 0.3);
+            --accent: #e5be53;
+            --input-bg: #121216;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #121218 0%, #050507 100%);
+            color: var(--text-dark);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 30px 25px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(229, 190, 83, 0.05);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+                border-radius: 10px;
+            }
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .moon-svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--primary-gold);
+            filter: drop-shadow(0 0 8px rgba(229, 190, 83, 0.6));
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .header h1:hover .moon-svg {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 22px;
+                letter-spacing: 2px;
+                gap: 8px;
+            }
+            .moon-svg {
+                width: 22px;
+                height: 22px;
+            }
+        }
+
+        .header p.tagline {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .header p.subtext {
+            font-style: normal;
+            margin-top: 10px;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                flex-direction: column;
+                gap: 12px;
+                margin-bottom: 15px;
+            }
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 140px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-gold);
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="tel"],
+        textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #55555d;
+        }
+
+        input[type="date"] {
+            color-scheme: dark;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+        }
+
+        @media (max-width: 480px) {
+            input[type="text"],
+            input[type="number"],
+            input[type="date"],
+            input[type="tel"],
+            textarea {
+                font-size: 16px;
+                padding: 12px 10px;
+            }
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .section-title {
+            color: var(--primary-gold);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 25px 0 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 12px;
+                margin: 20px 0 12px 0;
+            }
+        }
+
+        .rating-block {
+            margin-bottom: 18px;
+        }
+
+        .rating-label {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .emoji-options {
+            display: flex;
+            justify-content: space-between;
+            background: var(--input-bg);
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px dashed var(--border-color);
+        }
+
+        @media (max-width: 480px) {
+            .emoji-options {
+                padding: 8px 2px;
+                gap: 2px;
+            }
+        }
+
+        .emoji-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 480px) {
+            .emoji-option {
+                font-size: 9px;
+                flex: 1;
+                min-width: 0;
+                padding: 4px 2px;
+            }
+        }
+
+        .emoji-option input {
+            display: none;
+        }
+
+        .emoji-option span.icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+            filter: grayscale(80%);
+            transition: all 0.2s ease;
+        }
+
+        @media (max-width: 480px) {
+            .emoji-option span.icon {
+                font-size: 20px;
+                margin-bottom: 3px;
+            }
+            .emoji-option span.text {
+                font-size: 8px;
+                letter-spacing: -0.3px;
+                line-height: 1.15;
+                white-space: nowrap;
+                max-width: 100%;
+                text-align: center;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        .emoji-option input:checked + span.icon {
+            filter: grayscale(0%);
+            transform: scale(1.25);
+        }
+
+        .emoji-option input:checked ~ span.text {
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .radio-group {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+        }
+
+        .radio-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .radio-btn input[type="radio"] {
+            accent-color: var(--primary-gold);
+        }
+
+        @media (max-width: 480px) {
+            .radio-btn input[type="radio"] {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary-gold);
+            color: #08080a;
+            border: none;
+            padding: 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 25px;
+            font-weight: 700;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .submit-btn:hover {
+            background: #f0c85e;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.99);
+        }
+
+        @media (max-width: 480px) {
+            .submit-btn {
+                padding: 16px;
+                font-size: 15px;
+            }
+        }
+
+        .footer-thanks {
+            text-align: center;
+            margin-top: 20px;
+            font-style: normal;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .footer-thanks a {
+            color: var(--primary-gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-thanks a:hover {
+            text-decoration: underline;
+        }
+
+        .thank-you {
+            display: none;
+            text-align: center;
+            padding: 40px 15px 25px;
+        }
+
+        .thank-you .thank-icon {
+            font-size: 56px;
+            margin-bottom: 15px;
+        }
+
+        .thank-you h2 {
+            color: var(--primary-gold);
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .thank-you p {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .thank-you .thank-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--primary-gold);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            margin-top: 10px;
+        }
+
+        .thank-you .thank-brand .moon-svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        @media (max-width: 480px) {
+            .thank-you {
+                padding: 30px 10px 15px;
+            }
+            .thank-you h2 {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+            .thank-you p {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>
+            <!-- Exact vector SVG copy of ⏾ celestial crescent moon -->
+            <svg class="moon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            Luna365
+        </h1>
+        <p class="tagline">Where Night Meets Flavour</p>
+        <p class="subtext">Thank you for dining with us! Your feedback means a lot to us.</p>
+    </div>
+
+    <form id="feedbackForm">
+        <!-- Details -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="table">Table No.</label>
+                <input type="number" id="table" name="table_no" placeholder="e.g. 12" required>
+            </div>
+            <div class="form-group">
+                <label for="server">Server Name</label>
+                <input type="text" id="server" name="server" placeholder="Server name">
+            </div>
+        </div>
+
+        <!-- Ratings -->
+        <div class="section-title">Rate Your Experience (✓ Please tick one)</div>
+
+        <!-- Helper function format for scale -->
+        <script>
+            const categories = [
+                { id: "food", name: "Food Quality" },
+                { id: "service", name: "Service" },
+                { id: "courtesy", name: "Staff Courtesy" },
+                { id: "cleanliness", name: "Cleanliness & Ambience" },
+                { id: "overall", name: "Overall Experience" }
+            ];
+
+            const ratings = [
+                { val: "4", emoji: "😀", text: "Excellent" },
+                { val: "3", emoji: "🙂", text: "Good" },
+                { val: "2", emoji: "😐", text: "Average" },
+                { val: "1", emoji: "🙁", text: "Poor" }
+            ];
+        </script>
+
+        <!-- Dynamic rating section generated via inline script or replicated -->
+        <div id="ratingsContainer"></div>
+
+        <!-- Open-ended Questions -->
+        <div class="section-title">Your Feedback</div>
+        <div class="form-group" style="margin-bottom: 15px;">
+            <label for="liked">What did you like the most?</label>
+            <textarea id="liked" name="liked_most" placeholder=""></textarea>
+        </div>
+        <div class="form-group">
+            <label for="improve">How can we improve?</label>
+            <textarea id="improve" name="improvements" placeholder=""></textarea>
+        </div>
+
+        <!-- Future Intentions -->
+        <div class="section-title">Further Questions</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Would you visit us again?</label>
+                <div class="radio-group">
+                    <label class="radio-btn"><input type="radio" name="visit_again" value="Yes" required> Yes</label>
+                    <label class="radio-btn"><input type="radio" name="visit_again" value="Maybe"> Maybe</label>
+                    <label class="radio-btn"><input type="radio" name="visit_again" value="No"> No</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Would you recommend us to your friends &amp; family?</label>
+                <div class="radio-group">
+                    <label class="radio-btn"><input type="radio" name="recommend" value="Yes" required> Yes</label>
+                    <label class="radio-btn"><input type="radio" name="recommend" value="No"> No</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="section-title">Contact Details</div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name">Name (Optional)</label>
+                <input type="text" id="name" name="guest_name" placeholder="Your name">
+            </div>
+            <div class="form-group">
+                <label for="mobile">Mobile (Optional)</label>
+                <input type="tel" id="mobile" name="mobile" inputmode="numeric" maxlength="10" placeholder="Your phone number">
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Feedback</button>
+        <p class="footer-thanks">Thank you! We look forward to serving you again.<br>Visit us at <a href="https://luna365.in" target="_blank" rel="noopener">luna365.in</a></p>
+    </form>
+
+    <div id="thankYouMessage" class="thank-you" style="display: none;">
+        <div class="thank-icon">✔️</div>
+        <h2>Thank You!</h2>
+        <p>Your feedback has been received and means the world to us.<br>We look forward to serving you again soon.</p>
+        <div class="thank-brand">
+            <svg class="moon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            Luna365
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set default date to today
+    const dateInput = document.getElementById('date');
+    dateInput.valueAsDate = new Date();
+
+    // Open native date picker on any click on the date box
+    dateInput.addEventListener('click', function() {
+        if (typeof this.showPicker === 'function') {
+            try {
+                this.showPicker();
+            } catch (e) {}
+        }
+    });
+
+    // Restrict mobile input to digits only, max 10
+    const mobileInput = document.getElementById('mobile');
+    mobileInput.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '').slice(0, 10);
+    });
+
+    // Render ratings sections dynamically
+    const container = document.getElementById('ratingsContainer');
+    categories.forEach(cat => {
+        let html = `<div class="rating-block">
+            <div class="rating-label">${cat.name}</div>
+            <div class="emoji-options">`;
+        
+        ratings.forEach(r => {
+            html += `
+                <label class="emoji-option">
+                    <input type="radio" name="rating_${cat.id}" value="${r.val}" required>
+                    <span class="icon">${r.emoji}</span>
+                    <span class="text">${r.text}</span>
+                </label>`;
+        });
+        
+        html += `</div></div>`;
+        container.innerHTML += html;
+    });
+
+    // Form submission handler
+    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const data = new FormData(this);
+        const payload = {};
+        data.forEach((value, key) => { payload[key] = value; });
+
+        const button = this.querySelector('.submit-btn');
+
+        fetch('https://script.google.com/macros/s/AKfycbxo67oV_o56-kajxeW1bH-HaTiwJZsUMErlBABOtD7plA09ODEzVFYENGLSPIFYs8_u2Q/exec', {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            mode: 'no-cors'
+        })
+        .then(() => {
+            button.textContent = 'Submit Feedback';
+            button.disabled = false;
+            document.getElementById('feedbackForm').style.display = 'none';
+            document.getElementById('thankYouMessage').style.display = 'block';
+        })
+        .catch(() => {
+            this.reset();
+            dateInput.valueAsDate = new Date();
+            button.textContent = 'Thank You!';
+            button.disabled = true;
+            setTimeout(() => {
+                button.textContent = 'Submit Feedback';
+                button.disabled = false;
+            }, 3000);
+        });
+    });
+</script>
+
+</body>
+</html>
